@@ -3,9 +3,13 @@ The application table lists all applicants for the admissions cycle selected via
 
 The columns present in the table are _CID_, _UCAS Number_, _First Name_, _Last Name_, _Fee Status_, _Widening Participation_, _Next Action_ and _Reviewer_. More data for applicants and applications is stored but this is not visible in the table, only in the database itself.
 
-The table's toolbar enables filtering by next action and/or reviewer. In these dropdowns, all possible options for the admissions cycle are listed. By using the search input on the toolbar, more fine-grained searches across any of the visible columns 
+The table's toolbar enables filtering by next action and/or reviewer. In these dropdowns, all possible options for the admissions cycle are listed. By using the search input on the toolbar, more fine-grained searches across any of the visible columns can be done.
 
 ## Scoring forms
+There are 3 forms: _Admin Scoring_, _Reviewer Scoring_ and _UG Tutor_.
+* Admin Scoring: 
+  * Entry of age 16 and 18 exam types and scores. Optional assessments for motivation and extracurriculars between 0 and 10. Comments on exam performance and context can be entered here too.
+  * Always enabled 
 
 ## Data uploads
 
