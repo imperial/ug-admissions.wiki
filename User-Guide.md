@@ -7,9 +7,12 @@ The table's toolbar enables filtering by next action and/or reviewer. In these d
 
 ## Scoring forms
 There are 3 forms: _Admin Scoring_, _Reviewer Scoring_ and _UG Tutor_.
-* Admin Scoring: 
+* Admin Scoring
   * Entry of age 16 and 18 exam types and scores. Optional assessments for motivation and extracurriculars between 0 and 10. Comments on exam performance and context can be entered here too.
-  * Always enabled 
+  * Button always enabled, regardless of the next action
+* UG Tutor
+  * Assigning outcomes to individual applications: offer code, offer text and decision
+  * Setting the next action of the application between 
 
 ## Data uploads
 
