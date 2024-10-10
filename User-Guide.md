@@ -1,3 +1,9 @@
+## Table view
+
+## Scoring forms
+
+## Data uploads
+
 ## Access control
 Users must authenticate to the platform using their Imperial SSO
 
@@ -9,5 +15,6 @@ Different types of user have different permissions according to the role they pl
 * Admin
   * Editing the admin scoring form
   * Leaving comments on the UG tutor form
+  * All data uploads: applications, TMUA scores, admin scoring and user roles
 * UG Tutor
 * Reviewer
