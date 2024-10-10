@@ -16,14 +16,15 @@ There are 3 forms: _Admin Scoring_, _Reviewer Scoring_ and _UG Tutor_.
 ## Access control
 Users must authenticate to the platform using their Imperial SSO
 
-Any user for an admissions cycle can view its applications and statistics. However, if a user does not play any role in an admissions cycle, they will be denied access.
+Any user for an admissions cycle can view its applications and statistics. On the contrary, if a user does not play any role in an admissions cycle, they will be denied access. For the most part, all users see the exact same content. The one exception is that all TMUA grades are hidden from reviewers to avoid introducing bias into their assessments.
 
-
-### Permissions
 Different types of user have different permissions according to the role they play in an admissions cycle.
 * Admin
   * Editing the admin scoring form
   * Leaving comments on the UG tutor form
   * All data uploads: applications, TMUA scores, admin scoring and user roles
 * UG Tutor
+  * Leaving comments, assigning outcomes and setting next action on the UG tutor form
+  * All data uploads: applications, TMUA scores, admin scoring and user roles
 * Reviewer
+  * Editing the reviewer scoring form
