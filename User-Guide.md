@@ -6,7 +6,8 @@ The application table lists all applicants for the admissions cycle selected via
 
 The columns present in the table are _CID_, _UCAS Number_, _First Name_, _Last Name_, _Fee Status_, _Widening Participation_, _Next Action_ and _Reviewer_. More data for applicants and applications is stored but this is not visible in the table, only in the database itself.
 
-The overall reviewing state of an application is marked by its next action field, an ordered enum which progresses as follows: _Admin Scoring Missing TMUA_ → _Admin Scoring With TMUA_ → _Pending TMUA_ → _Reviewer Scoring_ → _UG Tutor Review_ → _Inform Candidate_ → _Candidate Informed_. The next action pipeline is structured as branching so an admin can score an application with or without TMUA grades but progression to _Reviewer Scoring_ and beyond is blocked until TMUA grades are present.
+The overall reviewing state of an application is marked by its next action field, an ordered enum which progresses as follows: _Admin Scoring Missing TMUA_ → _Admin Scoring With TMUA_ → _Pending TMUA_ → _Reviewer Scoring_ → _UG Tutor Review_ → _Inform Candidate_ → _Candidate Informed_. The next action pipeline is structured as branching so an admin can score an application with or without TMUA grades but progression to _Reviewer Scoring_ and beyond is blocked until TMUA grades are present. The diagram beneath depicts how the state of an application changes according to actions.
+![Next action flowchart](https://github.com/user-attachments/assets/896cc76f-230f-41b9-8fd4-9922ba75a7ec)
 
 The table's toolbar enables filtering by next action and/or reviewer. In these dropdowns, all possible options for the admissions cycle are listed. By using the search input on the toolbar, more fine-grained searches across any of the visible columns can be done.
 
