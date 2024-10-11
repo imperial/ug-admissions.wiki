@@ -1,12 +1,16 @@
 # Homepage
-Users must login to access the homepage. It lists all the admissions cycle the user plays a role in. There are two main views which can be accessed via links, the application table page and statistics page.
+Users must login via Imperial SSO to access the homepage and any other page. The homepage lists all the admissions cycle the user plays a role in. There are two main views which can be accessed via links, the application table page and statistics page.
 
 # Application table
 The application table lists all applicants for the admissions cycle selected via the URL. Each applicant appears on its own row and these rows are sorted by ascending alphabetical order of last name (A -> Z). If an applicant has applied for multiple courses in the same admissions cycle (e.g. BEng Computing & MEng Joint Mathematics and Computing), they still appear with one row but the individual course applications can be visualised on the UG tutor form. 
 
-The columns present in the table are _CID_, _UCAS Number_, _First Name_, _Last Name_, _Fee Status_, _Widening Participation_, _Next Action_ and _Reviewer_. More data for applicants and applications is stored but this is not visible in the table, only in the database itself. The overall reviewing state of an application is marked by its next action field, an ordered enum which progresses as follows: _Admin Scoring Missing TMUA_ → _Admin Scoring With TMUA_ → _Pending TMUA_ → _Reviewer Scoring_ → _UG Tutor Review_ → _Inform Candidate_ → _Candidate Informed_.
+The columns present in the table are _CID_, _UCAS Number_, _First Name_, _Last Name_, _Fee Status_, _Widening Participation_, _Next Action_ and _Reviewer_. More data for applicants and applications is stored but this is not visible in the table, only in the database itself.
+
+The overall reviewing state of an application is marked by its next action field, an ordered enum which progresses as follows: _Admin Scoring Missing TMUA_ → _Admin Scoring With TMUA_ → _Pending TMUA_ → _Reviewer Scoring_ → _UG Tutor Review_ → _Inform Candidate_ → _Candidate Informed_. The next action pipeline is structured as branching so an admin can score an application with or without TMUA grades but progression to _Reviewer Scoring_ and beyond is blocked until TMUA grades are present.
 
 The table's toolbar enables filtering by next action and/or reviewer. In these dropdowns, all possible options for the admissions cycle are listed. By using the search input on the toolbar, more fine-grained searches across any of the visible columns can be done.
+
+Applications are distinguished by their admissions cycle so an applicant can apply in multiple years and all of their individual applications are maintained and kept separate.
 
 ## Scoring forms
 There are 3 forms: _Admin Scoring_, _Reviewer Scoring_ and _UG Tutor_.
@@ -15,17 +19,17 @@ There are 3 forms: _Admin Scoring_, _Reviewer Scoring_ and _UG Tutor_.
   * Button always enabled, regardless of the next action
 * UG Tutor
   * Assigning outcomes to individual applications: offer code, offer text and decision
-  * Setting the next action of the application between 
+  * Setting the next action of the application to one of _UG Tutor Review_, _Inform Candidate_ and _Candidate Informed_.
 
 ## Data uploads
 There are 4 types of data uploads, all of which require CSV files in a specific format to be uploaded. Examples for each data upload are present in the `/public `directory.
-* Application
+* Application: entering data of an applicant and their application(s)
   * Columns: `Entry term,College ID (Applicant) (Contact),UCAS ID (Applicant) (Contact),First name (Applicant) (Contact),Last name (Applicant) (Contact),Nationality (Applicant) (Contact),Programme code (Programme) (Programme),Programme,Academic level,Primary email address (Applicant) (Contact),Minors flag,Fee status,WP flag,On hold reason,Second choice,Gender (Applicant) (Contact),Date of birth (Applicant) (Contact),Sent to department,Academic eligibility notes,Extenuating circumstances,Extenuating circumstances notes,Preferred first name,In Care,In care duration,Disability flag,otherNationality,TMUA Paper 1 Score,TMUA Paper 2 Score,TMUA Overall Score`
-* TMUA Scores
+* TMUA Scores: providing TMUA scores to applications (which must already exist!)
   * Columns: `CID,Admissions Cycle,Paper 1 Score,Paper 2 Score,Overall Score`
-* Admin Scoring
+* Admin Scoring: completing admin scoring to applications (which must already exist!). Functionally equivalent to filling in the admin scoring form on the UI.
   * Columns: `CID,Admissions Cycle,Age 16 Qualification Type,Age 16 Qualification Score,Age 18 Qualification Type,Age 18 Qualification Score,Motivation Score,Extracurricular Score,Exam Comments`
-* User Roles
+* User Roles: assigning roles to users for admissions cycles
   * Columns: `Admissions Cycle,Email,Role`
 
 ## Access control
