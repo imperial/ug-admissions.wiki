@@ -1,4 +1,7 @@
-## Table view
+# Homepage
+Users must login to access the homepage. It lists all the admissions cycle the user plays a role in. There are two main views which can be accessed via links, the application table page and statistics page.
+
+# Application table
 The application table lists all applicants for the admissions cycle selected via the URL. Each applicant appears on its own row and these rows are sorted by ascending alphabetical order of last name (A -> Z). If an applicant has applied for multiple courses in the same admissions cycle (e.g. BEng Computing & MEng Joint Mathematics and Computing), they still appear with one row but the individual course applications can be visualised on the UG tutor form. 
 
 The columns present in the table are _CID_, _UCAS Number_, _First Name_, _Last Name_, _Fee Status_, _Widening Participation_, _Next Action_ and _Reviewer_. More data for applicants and applications is stored but this is not visible in the table, only in the database itself.
@@ -15,6 +18,15 @@ There are 3 forms: _Admin Scoring_, _Reviewer Scoring_ and _UG Tutor_.
   * Setting the next action of the application between 
 
 ## Data uploads
+There are 4 types of data uploads, all of which require CSV files in a specific format to be uploaded. Examples for each data upload are present in the `/public `directory.
+* Application
+  * Columns: `Entry term,College ID (Applicant) (Contact),UCAS ID (Applicant) (Contact),First name (Applicant) (Contact),Last name (Applicant) (Contact),Nationality (Applicant) (Contact),Programme code (Programme) (Programme),Programme,Academic level,Primary email address (Applicant) (Contact),Minors flag,Fee status,WP flag,On hold reason,Second choice,Gender (Applicant) (Contact),Date of birth (Applicant) (Contact),Sent to department,Academic eligibility notes,Extenuating circumstances,Extenuating circumstances notes,Preferred first name,In Care,In care duration,Disability flag,otherNationality,TMUA Paper 1 Score,TMUA Paper 2 Score,TMUA Overall Score`
+* TMUA Scores
+  * Columns: `CID,Admissions Cycle,Paper 1 Score,Paper 2 Score,Overall Score`
+* Admin Scoring
+  * Columns: `CID,Admissions Cycle,Age 16 Qualification Type,Age 16 Qualification Score,Age 18 Qualification Type,Age 18 Qualification Score,Motivation Score,Extracurricular Score,Exam Comments`
+* User Roles
+  * Columns: `Admissions Cycle,Email,Role`
 
 ## Access control
 Users must authenticate to the platform using their Imperial SSO with their full email address.
@@ -31,3 +43,7 @@ Different types of user have different permissions according to the role they pl
   * All data uploads: applications, TMUA scores, admin scoring and user roles
 * Reviewer
   * Editing the reviewer scoring form
+
+
+# Statistics
+The statistics page provides a simple overview of a designated application cycle. It lists the total number of applications, offers made and rejections. An interactive bar chart visualises how many applications are in each stage of the pipeline, dictated by field next action.
