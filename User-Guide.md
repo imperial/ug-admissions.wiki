@@ -4,7 +4,7 @@ Users must login to access the homepage. It lists all the admissions cycle the u
 # Application table
 The application table lists all applicants for the admissions cycle selected via the URL. Each applicant appears on its own row and these rows are sorted by ascending alphabetical order of last name (A -> Z). If an applicant has applied for multiple courses in the same admissions cycle (e.g. BEng Computing & MEng Joint Mathematics and Computing), they still appear with one row but the individual course applications can be visualised on the UG tutor form. 
 
-The columns present in the table are _CID_, _UCAS Number_, _First Name_, _Last Name_, _Fee Status_, _Widening Participation_, _Next Action_ and _Reviewer_. More data for applicants and applications is stored but this is not visible in the table, only in the database itself.
+The columns present in the table are _CID_, _UCAS Number_, _First Name_, _Last Name_, _Fee Status_, _Widening Participation_, _Next Action_ and _Reviewer_. More data for applicants and applications is stored but this is not visible in the table, only in the database itself. The overall reviewing state of an application is marked by its next action field, an ordered enum which progresses as follows: _Admin Scoring Missing TMUA_ → _Admin Scoring With TMUA_ → _Pending TMUA_ → _Reviewer Scoring_ → _UG Tutor Review_ → _Inform Candidate_ → _Candidate Informed_.
 
 The table's toolbar enables filtering by next action and/or reviewer. In these dropdowns, all possible options for the admissions cycle are listed. By using the search input on the toolbar, more fine-grained searches across any of the visible columns can be done.
 
