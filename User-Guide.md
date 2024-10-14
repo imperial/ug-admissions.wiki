@@ -18,7 +18,7 @@ There are 3 forms: _Admin Scoring_, _Reviewer Scoring_ and _UG Tutor_.
 * Admin Scoring
   * Entry of age 16 and 18 exam types and scores. Optional assessments for motivation and extracurriculars between 0 and 10. Comments specific to exams can be entered here too.
   * Button always enabled, regardless of the next action. Available to both admins and UG tutors.
-* Functionally equivalent to uploading admin scoring via CSV (described in Data uploads) 
+  * Functionally equivalent to uploading admin scoring via CSV (described in Data uploads) 
 
 * Reviewer Scoring
   * Entry of motivation, admin and reference scores (all real numbers in range 0.0 - 10.0)
@@ -28,6 +28,10 @@ There are 3 forms: _Admin Scoring_, _Reviewer Scoring_ and _UG Tutor_.
   * Assigning outcomes to individual applications: offer code, offer text and decision and setting the next action of the application to one of _UG Tutor Review_, _Inform Candidate_ and _Candidate Informed_.
   * Leaving comments of different types.
   * Button always enabled, regardless of the next action. Comments are available to admins and all functionality is available to UG tutors.
+
+
+All forms highlight the candidate's name and UCAS number at the top. The Admin Scoring and UG Tutor Forms display TMUA grades for reference but these are hidden from any user with role _Reviewer_ to avoid introducing bias into their evaluations.
+
 
 ## Data uploads
 There are 4 types of data uploads, all of which require CSV files in a specific format to be uploaded. Examples for each data upload are present in the `/public `directory.
