@@ -18,6 +18,7 @@ There are 3 forms: _Admin Scoring_, _Reviewer Scoring_ and _UG Tutor_.
 * Admin Scoring
   * Entry of age 16 and 18 exam types and scores. Optional assessments for motivation and extracurriculars between 0 and 10. Comments specific to exams can be entered here too.
   * Button always enabled, regardless of the next action. Available to both admins and UG tutors.
+* Functionally equivalent to uploading admin scoring via CSV (described in Data uploads) 
 
 * Reviewer Scoring
   * Entry of motivation, admin and reference scores (all real numbers in range 0.0 - 10.0)
