@@ -16,11 +16,17 @@ Applications are distinguished by their admissions cycle so an applicant can app
 ## Scoring forms
 There are 3 forms: _Admin Scoring_, _Reviewer Scoring_ and _UG Tutor_.
 * Admin Scoring
-  * Entry of age 16 and 18 exam types and scores. Optional assessments for motivation and extracurriculars between 0 and 10. Comments on exam performance and context can be entered here too.
-  * Button always enabled, regardless of the next action
+  * Entry of age 16 and 18 exam types and scores. Optional assessments for motivation and extracurriculars between 0 and 10. Comments specific to exams can be entered here too.
+  * Button always enabled, regardless of the next action. Available to both admins and UG tutors.
+
+* Reviewer Scoring
+  * Entry of motivation, admin and reference scores (all real numbers in range 0.0 - 10.0)
+  * Button only enabled when the next action is at or beyond _Reviewer Scoring_. Only editable by the assigned reviewer.
+
 * UG Tutor
-  * Assigning outcomes to individual applications: offer code, offer text and decision
-  * Setting the next action of the application to one of _UG Tutor Review_, _Inform Candidate_ and _Candidate Informed_.
+  * Assigning outcomes to individual applications: offer code, offer text and decision and setting the next action of the application to one of _UG Tutor Review_, _Inform Candidate_ and _Candidate Informed_.
+  * Leaving comments of different types.
+  * Button always enabled, regardless of the next action. Comments are available to admins and all functionality is available to UG tutors.
 
 ## Data uploads
 There are 4 types of data uploads, all of which require CSV files in a specific format to be uploaded. Examples for each data upload are present in the `/public `directory.
