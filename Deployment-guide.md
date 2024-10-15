@@ -1,0 +1,11 @@
+To begin, create a copy of `.env.template` called `.env.local` located at the root level of the project.
+
+## Setting environment variables
+
+### Microsoft SSO
+Single Sign-ON (SSO) is done through the Microsoft Entra portal.
+Instructions to set up an application are as follows:
+1. Visit the [Microsoft Entra admin centre](https://entra.microsoft.com/#home) and move to tab Applications -> App registrations from the sidebar
+2. Register a new app with _New registration_ from the toolbar. Choose an application name and set the account types to _Accounts in this organizational directory only_. Set the redirect URI to type _Web_ with URL http://localhost:3000/api/auth/callback/microsoft-entra-id.
+3. Confirm the details and copy over _Application (client) ID_ and _Directory (tenant) ID_ to the `MS_ENTRA_CLIENT_ID` and `MS_ENTRA_TENANT_ID` environment variables respectively in `.env.local`.
+4. Visit the app's registration, navigate to _Certificates & secrets_  and click _New client secret_ on the toolbar. Enter any description and set the expiration to 6 months (NB: a new client secret must therefore be generated in 6 months). The Add button will then generate a secret which should be copied into the environment variable `MS_ENTRA_CLIENT_SECRET` in `.env.local`.
