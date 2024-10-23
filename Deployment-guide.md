@@ -21,6 +21,9 @@ Instructions to set up an application are as follows:
 4. Visit the app's registration, navigate to _Certificates & secrets_  and click _New client secret_ on the toolbar. Enter any description and set the expiration to 6 months (NB: a new client secret must therefore be generated in 6 months). The Add button will then generate a secret which should be copied into the environment variable `MS_ENTRA_CLIENT_SECRET` in `.env.local`.
 
 # GitHub set up
+## Pipeline
+The pipeline can be found [here](https://github.com/imperial/ug-admissions/blob/main/.github/workflows/ci.yml). The steps are as follows: type checking, style checking, linting, building + pushing image, deploying to impaas and applying migrations.
+
 ## Secrets
 There are 2 repository actions secrets which must be set manually on GitHub.
 
