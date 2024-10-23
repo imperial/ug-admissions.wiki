@@ -21,11 +21,26 @@ Instructions to set up an application are as follows:
 4. Visit the app's registration, navigate to _Certificates & secrets_  and click _New client secret_ on the toolbar. Enter any description and set the expiration to 6 months (NB: a new client secret must therefore be generated in 6 months). The Add button will then generate a secret which should be copied into the environment variable `MS_ENTRA_CLIENT_SECRET` in `.env.local`.
 
 # Deploying to production: setting environment variables on impaas / tsuru 
-If using impaas or tsuru as the means of deploying the application, some of the environment variables found in `.env.local` will need to be manually injected.
+If using impaas or tsuru as the means of deploying the application, some of the environment variables found in `.env.local` will need to be manually injected. 
 
-The command `tsuru env get -a <app_name>` displays all the set environment variables in the application `<app_name>`. The postgres and tsuru environment variables are automatically set and managed already.
+## Getting started with impaas/tsuru
+_Note that impaas is an alias for tsuru so either can be used_
+1) Install impaas as described [here](https://github.com/impaas/docs/blob/main/config/USAGE.md#installing-impaas)
+```
+curl -fsSL "https://tsuru.io/get" | bash
+echo "alias impaas='tsuru'" >> ~/.bashrc
+source ~/.bashrc
+```
+2) Login: `impaas login`
+3) Create a new team: `impaas team create <team_name>`
+4) Add any members to the team as required: `impaas role-assign team-member <email_address> <team_name>`
+5) Create a new app within that team: `impaas app create <app_name> --team <team_name>`
+6) (optional) View information about the app with `impaas app info -a <app_name>` and verify it was created successfully
+
+## Setting environment variables with impaas/tsuru
+The command `tsuru env get -a <app_name>` displays all the set environment variables in the application `<app_name>`. The postgres and tsuru environment variables are automatically set and managed.
 
 Any missing environment variables should be set with the command `tsuru env set <ENV_VAR_NAME>=<env_var_value> -a <app_name>`.
-The variables which will need to be set are `MS_ENTRA_CLIENT_ID`, `MS_ENTRA_CLIENT_SECRET`, `MS_ENTRA_TENANT_ID`, `NEXTAUTH_URL`, `AUTH_SECRET`, `AUTH_TRUST_HOST` and `UGA_ADMINS`. 
+The variables which will need to be set are `MS_ENTRA_CLIENT_ID`, `MS_ENTRA_CLIENT_SECRET`, `MS_ENTRA_TENANT_ID`, `NEXTAUTH_URL`, `AUTH_TRUST_HOST`, `AUTH_SECRET` and `UGA_ADMINS`. 
 
 To view logs of the app running, execute the command `tsuru app log -a <app_name>`.
