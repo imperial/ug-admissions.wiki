@@ -13,3 +13,5 @@ Instructions to set up an application are as follows:
 If using impaas or tsuru as the means of deploying the application, some of the environment variables will need to be manually injected.
 The command `tsuru env get -a <app_name>` displays all the set environment variables in the application `<app_name>`.
 Any missing environment variables should be set with the command `tsuru env set <ENV_VAR_NAME>=<env_var_value> -a <app_name>`.
+
+The variables which will need to be set are `MS_ENTRA_CLIENT_ID`, `MS_ENTRA_CLIENT_SECRET`, `MS_ENTRA_TENANT_ID`, `NEXTAUTH_URL`, `AUTH_SECRET`, `AUTH_TRUST_HOST` and `UGA_ADMINS`. The postgres and tsuru environment variables are automatically set and managed already.
