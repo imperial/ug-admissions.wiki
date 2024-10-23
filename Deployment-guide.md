@@ -20,6 +20,14 @@ Instructions to set up an application are as follows:
 3. Confirm the details and copy over _Application (client) ID_ and _Directory (tenant) ID_ to the `MS_ENTRA_CLIENT_ID` and `MS_ENTRA_TENANT_ID` environment variables respectively in `.env.local`.
 4. Visit the app's registration, navigate to _Certificates & secrets_  and click _New client secret_ on the toolbar. Enter any description and set the expiration to 6 months (NB: a new client secret must therefore be generated in 6 months). The Add button will then generate a secret which should be copied into the environment variable `MS_ENTRA_CLIENT_SECRET` in `.env.local`.
 
+# GitHub set up
+## Secrets
+There are 2 repository actions secrets which must be set manually on GitHub.
+
+`DATABASE_URL` allows migrations to be executed by a GitHub runner. It should have the exact same value as the identically named `DATABASE_URL` environment variable.
+
+`TSURU_TOKEN` is for the pipeline to authenticate with impaas / tsuru. This must be obtained from impaas by someone with elevated permissions on impaas itself.
+
 # Deploying to production: setting environment variables on impaas / tsuru 
 If using impaas or tsuru as the means of deploying the application, some of the environment variables found in `.env.local` will need to be manually injected. 
 
