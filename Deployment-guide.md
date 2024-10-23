@@ -5,8 +5,10 @@ To generate the Next Auth environment variable, run `npx auth secret` and copy t
 
 The other environment variables should be set as explained in the section Microsoft SSO.
 
+## Through Docker compose
 ## Without Docker
-1) Start a PostgreSQL database (e.g. using Docker)
+1) Start a PostgreSQL database 
+    - N.B. if using a Docker PostgresSQL database, make sure to stop the postgresql daemon to avoid clashing e.g. `brew services stop postgresql`
 2) Update the `DATABASE_URL` environment variable in the `.env.local` file to point to your database
 3) Run `npx prisma migrate reset`
 4) Run `npm run dev`.
