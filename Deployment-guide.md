@@ -54,6 +54,6 @@ source ~/.bashrc
 The command `tsuru env get -a <app_name>` displays all the set environment variables in the application `<app_name>`. The postgres and tsuru environment variables are automatically set and managed.
 
 Any missing environment variables should be set with the command `tsuru env set <ENV_VAR_NAME>=<env_var_value> -a <app_name>`.
-The variables which will need to be set are `MS_ENTRA_CLIENT_ID`, `MS_ENTRA_CLIENT_SECRET`, `MS_ENTRA_TENANT_ID`, `NEXTAUTH_URL`, `AUTH_TRUST_HOST`, `AUTH_SECRET` and `UGA_ADMINS`. 
+The variables which will need to be set are `MS_ENTRA_CLIENT_ID`, `MS_ENTRA_CLIENT_SECRET`, `MS_ENTRA_TENANT_ID`, `NEXTAUTH_URL`, `AUTH_TRUST_HOST`, `AUTH_SECRET` and `NEXT_PUBLIC_UGA_ADMINS`. The last environment variable is prefixed with `NEXT_PUBLIC_` because it must be available to the browser.
 
 To view logs of the app running, execute the command `tsuru app log -a <app_name>`.
