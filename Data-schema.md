@@ -10,7 +10,7 @@ There are 6 main tables:
 - `User`: data about users of the system i.e. admins, reviewers and UG tutor.
 - `Outcome`: data for the outcomes per degree code applied to, including offer code and texts used for UCAS.
 
-![UG Admissions](https://github.com/user-attachments/assets/f97e5bfc-b138-41b6-a10d-befdbf2ff4fa)
+![UG Admissions](https://github.com/user-attachments/assets/c3263ad0-6346-45e0-b57b-ba2b815ce48f)
 
 DBML definition:
 ```
@@ -52,7 +52,9 @@ enum GCSEQualification {
 
 enum AlevelQualification {
   A_LEVEL
-  INDIAN_XII
+  IB
+  AP
+  FRENCH_BACCALAUREATE
   MALAYSIAN
   SINGAPORE
   ROMANIAN
@@ -63,6 +65,7 @@ enum CommentType {
   NOTE
   CANDIDATE_CHANGE_REQUEST
   OFFER_CONDITION
+  AMEND_OFFER
 }
 
 enum Decision {
@@ -108,6 +111,7 @@ Table Application {
   id Int [primary key]
   cid Int [not null]
   admissionsCycle Int [not null]
+  entryYear Int [not null]
   applicationDate DateTime [not null] 
   wideningParticipation WP [not null]
   feeStatus FeeStatus [not null]
@@ -148,6 +152,7 @@ Table InternalReview {
   motivationReviewerScore Decimal 
   extracurricularReviewerScore Decimal
   referenceReviewerScore Decimal
+  overallScore Decimal
   academicComments String
   lastReviewerEditOn DateTime
 }
