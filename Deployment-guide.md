@@ -43,8 +43,11 @@ source ~/.bashrc
 4) Add any members to the team as required: `impaas role-assign team-member <email_address> <team_name>`
 5) Create a new app within that team: `impaas app create <app_name> --team <team_name>`
 6) Create a token for the team with `impaas token create --id <token_name> --team <team_name> --description "CI token"`
-7) Assign the token the _team-deployer_ role to give it sufficient permissions for deployment: `tsuru role-assign team-deployer <token_name>` 
-8) (optional) if using a Postgres service on impaas, create and bind to the application
+7) Assign the token the _team-deployer_ role to give it sufficient permissions for deployment: `impaas role-assign team-deployer <token_name>`
+
+If using an impaas database, follow these additional instructions
+1) Create Postgres service: `impaas service-instance-add postgres <db_name>`
+2) Bind Postgres service to app: `impaas service-instance-bind postgres <db_name> -a <app_name>`
 
 ### Useful commands
 - View app information: `impaas app info -a <app_name>` 
