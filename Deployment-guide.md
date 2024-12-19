@@ -12,7 +12,7 @@ For the `DATABASE_URL` environment variable, create a local PostgreSQL database 
 5) (optional, in another terminal) `npx prisma studio`: nice, interactive web view of the database
 
 # Setting up SSO with Microsoft Entra
-1. Visit the [Microsoft Entra portal](https://entra.microsoft.com/#home) and move to tab Applications -> App registrations from the sidebar
+1. Visit the [Microsoft Entra portal](https://entra.microsoft.com/#home) and move to tab Applications -> App registrations from the sidebar.
 2. Register a new app with _New registration_ from the toolbar. Choose an application name and set the account types to _Accounts in this organizational directory only_. Set up 2 redirect URIs with type _Web_ and the URLs `http://localhost:3000/api/auth/callback/microsoft-entra-id` and `https://ug-admissions.impaas.uk/api/auth/callback/microsoft-entra-id`.
 3. Confirm the details. Copy _Application (client) ID_ into the environment variable `AUTH_MICROSOFT_ENTRA_ID_ID`. Copy the value of _Directory (tenant) ID_ into `https://login.microsoftonline.com/<tenant_id>/v2.0` for environment variable `AUTH_MICROSOFT_ENTRA_ID_ISSUER`.
 4. Navigate to _Certificates & secrets_  and click _New client secret_ on the toolbar. Enter any description and set the expiration to 6 months (NB: a new client secret must therefore be generated in 6 months). The Add button will then generate a secret which is the value for environment variable `AUTH_MICROSOFT_ENTRA_ID_SECRET`.
@@ -42,7 +42,7 @@ source ~/.bashrc
 3) Create a new team: `impaas team create <team_name>`
 4) Add any members to the team as required: `impaas role-assign team-member <email_address> <team_name>`
 5) Create a new app within that team: `impaas app create <app_name> --team <team_name>`
-6) Create a token for the team with `impaas token create --id <token_name> --team <team_name> --description "CI token"`. 
+6) Create a token for the team with `impaas token create --id <token_name> --team <team_name> --description "CI token"`
 7) Assign the token the _team-deployer_ role to give it sufficient permissions for deployment: `tsuru role-assign team-deployer <token_name>` 
 8) (optional) if using a Postgres service on impaas, create and bind to the application
 
@@ -50,7 +50,7 @@ source ~/.bashrc
 - View app information: `impaas app info -a <app_name>` 
 - View logs of the app running:  `tsuru app log -a <app_name>`
 
-## Setting environment variables with impaas/tsuru
+## Injecting environment variables
 When using impaas as the means of deploying the application, most environment variables found in `.env` will need to be manually injected. 
 
 The command `tsuru env get -a <app_name>` displays all the set environment variables in the application `<app_name>`. The postgres and tsuru environment variables are automatically set and managed.
